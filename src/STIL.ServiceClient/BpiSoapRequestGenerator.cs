@@ -74,10 +74,13 @@ public class BpiSoapRequestGenerator
     /// <param name="signingCertificate">The certificate used to sign the request.</param>
     /// <param name="messageId">An optional message identifier to use for the request; a new one is generated when omitted.</param>
     /// <returns>The signed SOAP request as an XML string.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="requestObject"/> is <see langword="null"/>.</exception>
     public string GetSignedRequest<TRequest>(TRequest requestObject,
                                              X509Certificate2 signingCertificate,
                                              Guid? messageId = null)
     {
+        ArgumentNullException.ThrowIfNull(requestObject);
+
         return GetSignedRequest(requestObject, requestObject.GetType().Name, signingCertificate, messageId);
     }
 }
